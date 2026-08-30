@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>omp-web — Oh My Pi in the browser</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div id="app">
+    <aside id="sidebar">
+      <h1>omp-web</h1>
+      <button id="new-session">New session</button>
+      <button id="resume-btn">Resume…</button>
+      <div id="session-list"></div>
+      <div id="resume-picker" hidden>
+        <h2>Recent sessions</h2>
+        <input id="resume-cwd" placeholder="cwd (default: C:/tmp)" />
+        <button id="resume-load">Load list</button>
+        <ul id="recent-list"></ul>
+        <button id="resume-close">Close</button>
+      </div>
+    </aside>
+    <main id="main">
+      <header id="topbar">
+        <span id="session-label">No session</span>
+        <span id="status-dot" class="dot idle"></span>
+        <span id="model-label"></span>
+        <span id="ctx-label"></span>
+        <select id="thinking-select">
+          <option value="off">off</option>
+          <option value="minimal">minimal</option>
+          <option value="low">low</option>
+          <option value="medium" selected>medium</option>
+          <option value="high">high</option>
+        </select>
+        <button id="compact-btn" title="Compact context">/compact</button>
+        <button id="abort-btn" disabled>Abort</button>
+      </header>
+      <div id="transcript"></div>
+      <div id="composer">
+        <textarea id="input" rows="3" placeholder="Message omp… (Enter to send, Shift+Enter for newline)"></textarea>
+        <div id="composer-hints">
+          <label><input type="checkbox" id="followup-mode" /> send as follow-up when streaming</label>
+        </div>
+      </div>
+    </main>
+  <script src="/vendor/marked.umd.js"></script>
+  </div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
